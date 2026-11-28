@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHP General Services</title>
+  
+  <!-- Favicon -->
+  <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.png" rel="apple-touch-icon">
+
+  <!-- Tipografia do Site Referencial -->
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <!-- Lenis CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Estilos Customizados -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Fundo gradiente radial animado -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Backdrop do Menu Expandido -->
+  <div class="php-nav__backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <!-- Navegação Principal Flutuante e Expansível -->
+  <header class="php-nav is-over-hero" id="mainNavbar">
+    <div class="php-nav__shell">
+      <span class="php-nav__corner php-nav__corner--tl" aria-hidden="true"></span>
+      <span class="php-nav__corner php-nav__corner--tr" aria-hidden="true"></span>
+      <span class="php-nav__corner php-nav__corner--bl" aria-hidden="true"></span>
+      <span class="php-nav__corner php-nav__corner--br" aria-hidden="true"></span>
+
+      <div class="php-nav__bar">
+        <a href="index.html" class="php-nav__brand" aria-label="PHP General Services — Início">
+          <img src="images/Php-logo.png" alt="PHP General Services" class="php-nav__logo">
+        </a>
+
+        <div class="php-nav__actions">
+          <a href="contact.html" class="php-nav__cta">Contato ↗</a>
+          <button
+            type="button"
+            class="php-nav__toggle"
+            id="navToggle"
+            aria-expanded="false"
+            aria-controls="navDrawer"
+            aria-label="Abrir menu de navegação"
+          >
+            <span class="php-nav__toggle-label" id="navToggleLabel">Menu</span>
+            <span class="php-nav__toggle-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel Expansível em 2 Colunas -->
+      <nav class="php-nav__drawer" id="navDrawer" aria-label="Menu Principal" aria-hidden="true">
+        <div class="php-nav__drawer-grid">
+          <ul class="php-nav__list">
+            <li class="php-nav__item"><a href="#hero" class="php-nav__link is-active"><span class="php-nav__idx">01</span><span class="php-nav__text">Início</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="#quem-somos" class="php-nav__link"><span class="php-nav__idx">02</span><span class="php-nav__text">Quem Somos</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="#real-estate" class="php-nav__link"><span class="php-nav__idx">03</span><span class="php-nav__text">Real Estate &amp; Valor</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="#stages-operacionais" class="php-nav__link"><span class="php-nav__idx">04</span><span class="php-nav__text">Stages Operacionais</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="#capacidades" class="php-nav__link"><span class="php-nav__idx">05</span><span class="php-nav__text">Capacidades</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="#escritorios" class="php-nav__link"><span class="php-nav__idx">06</span><span class="php-nav__text">Escritórios</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="contact.html" class="php-nav__link"><span class="php-nav__idx">07</span><span class="php-nav__text">Contato</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+
+          <div class="php-nav__aside">
+            <div class="php-nav__aside-block">
+              <span class="php-nav__aside-label">Atendimento Direto</span>
+              <a href="mailto:Comercial@vyvaoficial.com" class="php-nav__aside-link">Comercial@vyvaoficial.com</a>
+              <a href="https://api.whatsapp.com/send/?phone=5573998130646&amp;text=Ola%2C+vim+pelo+site+e+gostaria+de+tirar+algumas+d%C3%BAvidas.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" class="php-nav__aside-link">+55 (73) 99813-0646 (WhatsApp ↗)</a>
+            </div>
+
+            <div class="php-nav__aside-block">
+              <span class="php-nav__aside-label">Unidades</span>
+              <div class="php-nav__units">
+                <div class="php-nav__unit-group">
+                  <span class="php-nav__unit-country">Estados Unidos</span>
+                  <span class="php-nav__aside-meta">Plano, TX</span>
+                </div>
+                <div class="php-nav__unit-group">
+                  <span class="php-nav__unit-country">Brasil</span>
+                  <span class="php-nav__aside-meta">São Paulo, SP · Ilhéus, BA</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="contact.html" class="php-nav__aside-btn">
+              <span>Falar com a Operação</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- Hero Principal -->
+    <section class="hero" id="hero">
+      <div class="hero__video-wrap">
+        <video id="heroVideo" class="hero__video" autoplay muted loop playsinline preload="auto">
+          <source src="videos/Loop-PHP.mp4" type="video/mp4">
+        </video>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="container hero__content">
+        <h1 class="hero__title" aria-label="Facilities e Manutenção. Montagem Técnica. Logística Dedicada. Operação em Campo.">
+          <span
+            id="typewriter-content"
+            class="hero__typewriter"
+            data-phrases="FACILITIES &amp; MANUTENÇÃO.|MONTAGEM TÉCNICA.|LOGÍSTICA DEDICADA.|OPERAÇÃO EM CAMPO."
+          >FACILITIES &amp; MANUTENÇÃO.</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- Faixa Contínua de Palavras-Chave (Apenas Serviços/O que a empresa faz) -->
+    <section class="ticker-strip ticker-strip--php" aria-hidden="true">
+      <div class="ticker-strip__track">
+        <span class="ticker-strip__item">Facilities</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Manutenção Predial</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Montagem Técnica</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">White-Glove Assembly</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Logística Dedicada</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Handyman Corporativo</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Turnover de Imóveis</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Suporte Operacional</span>
+        <span class="ticker-strip__sep">•</span>
+        <!-- Duplicação para loop infinito perfeito (-50%) -->
+        <span class="ticker-strip__item">Facilities</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Manutenção Predial</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Montagem Técnica</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">White-Glove Assembly</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Logística Dedicada</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Handyman Corporativo</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Turnover de Imóveis</span>
+        <span class="ticker-strip__sep">•</span>
+        <span class="ticker-strip__item">Suporte Operacional</span>
+        <span class="ticker-strip__sep">•</span>
+      </div>
+    </section>
+
+    <!-- Estatísticas da Empresa (Formas Geométricas, Fundo Sem Preenchimento) -->
+    <section class="stats-section" id="estatisticas" aria-label="Estatísticas da PHP General Services">
+      <div class="container">
+        <header class="stats-header">
+          <div class="stats-eyebrow">
+            <span class="stats-eyebrow__diamond" aria-hidden="true"></span>
+            <span class="stats-eyebrow__text">Indicadores Operacionais</span>
+          </div>
+          <h2 class="stats-title">Números construídos em campo.</h2>
+        </header>
+
+        <div class="stats-frame">
+          <!-- Cantos geométricos do quadro principal (referência .feature-card__corner) -->
+          <span class="geo-corner geo-corner--tl" aria-hidden="true"></span>
+          <span class="geo-corner geo-corner--tr" aria-hidden="true"></span>
+          <span class="geo-corner geo-corner--bl" aria-hidden="true"></span>
+          <span class="geo-corner geo-corner--br" aria-hidden="true"></span>
+
+          <div class="stats-grid">
+            <!-- 01: Fundação -->
+            <article class="stat-card" data-stat-index="01">
+              <span class="stat-card__node" aria-hidden="true"></span>
+              <div class="stat-card__geo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="10" width="44" height="44" stroke="currentColor" stroke-width="1" />
+                  <rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </div>
+              <span class="stat-card__label">Operando desde</span>
+              <strong class="stat-card__value">
+                <span class="stat-counter" data-target="2019" data-prefix="" data-suffix="">2019</span>
+              </strong>
+              <span class="stat-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 02: Cidades Atendidas -->
+            <article class="stat-card" data-stat-index="02">
+              <span class="stat-card__node" aria-hidden="true"></span>
+              <div class="stat-card__geo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1" />
+                  <circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="1" />
+                  <line x1="32" y1="4" x2="32" y2="60" stroke="currentColor" stroke-width="1" />
+                  <line x1="4" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </div>
+              <span class="stat-card__label">Cidades Atendidas</span>
+              <strong class="stat-card__value">
+                <span class="stat-counter" data-target="22" data-prefix="" data-suffix="+">22+</span>
+              </strong>
+              <span class="stat-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 03: Atendimentos / Clientes -->
+            <article class="stat-card" data-stat-index="03">
+              <span class="stat-card__node" aria-hidden="true"></span>
+              <div class="stat-card__geo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,6 56,20 56,44 32,58 8,44 8,20" stroke="currentColor" stroke-width="1" />
+                  <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </div>
+              <span class="stat-card__label">Atendimentos</span>
+              <strong class="stat-card__value">
+                <span class="stat-counter" data-target="21" data-prefix="" data-suffix=" mil+">21 mil+</span>
+              </strong>
+              <span class="stat-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 04: Presença Global -->
+            <article class="stat-card" data-stat-index="04">
+              <div class="stat-card__geo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,8 56,52 8,52" stroke="currentColor" stroke-width="1" />
+                  <circle cx="32" cy="37" r="10" stroke="currentColor" stroke-width="1" />
+                </svg>
+              </div>
+              <span class="stat-card__label">Presença Global</span>
+              <strong class="stat-card__value">
+                <span class="stat-counter" data-target="2" data-prefix="" data-suffix=" Países">2 Países</span>
+              </strong>
+              <span class="stat-card__line" aria-hidden="true"></span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quem Somos (Introdução Institucional Compacta + Linha Divisória) -->
+    <section id="quem-somos" class="about-section" aria-label="Quem Somos — PHP General Services">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-side">
+            <div class="about-eyebrow">
+              <span class="about-eyebrow__diamond" aria-hidden="true"></span>
+              <span class="about-eyebrow__text">Quem Somos</span>
+            </div>
+            <span class="about-meta">Um Pequeno Resumo</span>
+          </div>
+
+          <div class="about-body">
+            <h2 class="about-title">Disciplina operacional do projeto à execução em campo.</h2>
+            <p class="about-text">
+              Iniciada em 2019 no Texas, a PHP General Services hoje atua nos Estados Unidos e no Brasil com foco em <span class="text-accent">facilities, manutenção predial, montagem técnica e logística especializada.</span> Combinando equipes treinadas, gestão direta e padrão técnico rigoroso, atendemos operações corporativas e residenciais de alto padrão com pontualidade e execução ponta a ponta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Linha divisória separando a introdução do restante da página -->
+        <div class="section-divider" aria-hidden="true">
+          <span class="section-divider__line"></span>
+          <span class="section-divider__node"></span>
+          <span class="section-divider__line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Real Estate & Construção de Valor (2 Cards Lado a Lado Assimétricos, Placeholder 500x500) -->
+    <section id="real-estate" class="realestate-section" aria-label="Real Estate e Construção de Valor">
+      <div class="container">
+        <header class="re-header">
+          <div class="re-header__left">
+            <div class="re-eyebrow">
+              <span class="re-eyebrow__square" aria-hidden="true"></span>
+              <span class="re-eyebrow__text">Real Estate &amp; Valor</span>
+            </div>
+            <h2 class="re-heading">Execução que transforma imóveis em ativos de alto desempenho.</h2>
+          </div>
+          <span class="re-header__index" aria-hidden="true">01 — 02</span>
+        </header>
+
+        <div class="re-grid">
+          <!-- Card 01 -->
+          <article class="re-card">
+            <div class="re-card__top">
+              <span class="re-card__num">01</span>
+              <span class="re-card__tag">Valorização Patrimonial</span>
+              <span class="re-card__bar" aria-hidden="true"></span>
+            </div>
+
+            <div class="re-card__media">
+              <div class="re-card__frame" aria-hidden="true"></div>
+              <div class="re-card__img-wrap">
+                <img
+                  src="images/Card 01.png"
+                  alt="Real Estate e Valorização Patrimonial — PHP General Services"
+                  class="re-card__img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div class="re-card__body">
+              <h3 class="re-card__title">Construindo valor em cada detalhe do imóvel.</h3>
+              <p class="re-card__text">
+                Valor imobiliário se sustenta na execução. Nossos serviços de manutenção, conservação e acabamento preservam a estética e elevam o padrão de cada ativo.
+              </p>
+
+              <ul class="re-triggers">
+                <li class="re-trigger">
+                  <span class="re-trigger__dot" aria-hidden="true"></span>
+                  <span class="re-trigger__text">Ativos sempre prontos para valorizar e performar</span>
+                  <span class="re-trigger__arrow" aria-hidden="true">↗</span>
+                </li>
+                <li class="re-trigger">
+                  <span class="re-trigger__dot" aria-hidden="true"></span>
+                  <span class="re-trigger__text">Padrão técnico rigoroso do reparo ao acabamento</span>
+                  <span class="re-trigger__arrow" aria-hidden="true">↗</span>
+                </li>
+                <li class="re-trigger">
+                  <span class="re-trigger__dot" aria-hidden="true"></span>
+                  <span class="re-trigger__text">Menos desgaste estrutural e mais retorno patrimonial</span>
+                  <span class="re-trigger__arrow" aria-hidden="true">↗</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 02 (com deslocamento editorial sutil no desktop) -->
+          <article class="re-card re-card--offset">
+            <div class="re-card__top">
+              <span class="re-card__num">02</span>
+              <span class="re-card__tag">Agilidade &amp; Prontidão</span>
+              <span class="re-card__bar" aria-hidden="true"></span>
+            </div>
+
+            <div class="re-card__media">
+              <div class="re-card__frame" aria-hidden="true"></div>
+              <div class="re-card__img-wrap">
+                <img
+                  src="images/Card 02.png"
+                  alt="Agilidade, Execução e Turnover de Imóveis — PHP General Services"
+                  class="re-card__img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div class="re-card__body">
+              <h3 class="re-card__title">Imóvel parado perde valor. Entregamos pronto para operar.</h3>
+              <p class="re-card__text">
+                Integramos preparo e turnover entre ocupações, montagem técnica white-glove e logística dedicada em uma única operação — sem atrasos nem múltiplos fornecedores.
+              </p>
+
+              <ul class="re-triggers">
+                <li class="re-trigger">
+                  <span class="re-trigger__dot" aria-hidden="true"></span>
+                  <span class="re-trigger__text">Turnover ágil com entrega verificada ponta a ponta</span>
+                  <span class="re-trigger__arrow" aria-hidden="true">↗</span>
+                </li>
+                <li class="re-trigger">
+                  <span class="re-trigger__dot" aria-hidden="true"></span>
+                  <span class="re-trigger__text">Uma só equipe responsável, sem ruído operacional</span>
+                  <span class="re-trigger__arrow" aria-hidden="true">↗</span>
+                </li>
+                <li class="re-trigger">
+                  <span class="re-trigger__dot" aria-hidden="true"></span>
+                  <span class="re-trigger__text">Pontualidade real onde o prazo é inegociável</span>
+                  <span class="re-trigger__arrow" aria-hidden="true">↗</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Linha divisória separando Real Estate dos Stages Operacionais -->
+        <div class="section-divider" aria-hidden="true">
+          <span class="section-divider__line"></span>
+          <span class="section-divider__node"></span>
+          <span class="section-divider__line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stages Operacionais (3 Divs Empilháveis em Scroll Effect com Fotos de Background) -->
+    <section id="stages-operacionais" class="stages-section" aria-label="Stages Operacionais — Frentes de Operação">
+      <div class="container stages-intro">
+        <div class="stages-intro__left">
+          <div class="stages-eyebrow">
+            <span class="stages-eyebrow__diamond" aria-hidden="true"></span>
+            <span class="stages-eyebrow__text">Frentes de Operação</span>
+          </div>
+          <h2 class="stages-heading">Stages Operacionais.</h2>
+        </div>
+        <p class="stages-intro__desc">
+          Nós unimos equipes treinadas, frota própria e gestão direta de ordens de serviço — da conservação predial à logística interestadual.
+        </p>
+      </div>
+
+      <!-- Palco Fixo (Pinned Deck) onde os 3 Stages sobem um acima do outro -->
+      <div class="stages-pin" id="stagesPin">
+        <div class="stages-viewport">
+          <!-- Moldura geométrica HUD fixa sobre o deck -->
+          <div class="stages-hud" aria-hidden="true">
+            <span class="stages-hud__corner stages-hud__corner--tl"></span>
+            <span class="stages-hud__corner stages-hud__corner--tr"></span>
+            <span class="stages-hud__corner stages-hud__corner--bl"></span>
+            <span class="stages-hud__corner stages-hud__corner--br"></span>
+          </div>
+
+          <!-- Barra lateral geométrica interativa (01 / 02 / 03) -->
+          <nav class="stages-rail" aria-label="Navegação entre Stages Operacionais">
+            <div class="stages-rail__track" aria-hidden="true">
+              <span class="stages-rail__fill" id="stagesRailFill"></span>
+            </div>
+            <button type="button" class="stages-rail__btn is-active" data-stage-target="0" aria-label="Ir para Stage 01">
+              <span class="stages-rail__node" aria-hidden="true"></span>
+              <span class="stages-rail__num">01</span>
+            </button>
+            <button type="button" class="stages-rail__btn" data-stage-target="1" aria-label="Ir para Stage 02">
+              <span class="stages-rail__node" aria-hidden="true"></span>
+              <span class="stages-rail__num">02</span>
+            </button>
+            <button type="button" class="stages-rail__btn" data-stage-target="2" aria-label="Ir para Stage 03">
+              <span class="stages-rail__node" aria-hidden="true"></span>
+              <span class="stages-rail__num">03</span>
+            </button>
+          </nav>
+
+          <!-- Deck dos 3 Stages -->
+          <div class="stages-deck">
+            <!-- STAGE 1 -->
+            <div class="stage-panel stage-panel--1" data-stage="1">
+              <div class="stage-panel__bg">
+                <img src="images/Stage-1.jpg" alt="Stage 1 — Facilities e Manutenção Predial" class="stage-panel__bg-img" decoding="async">
+                <div class="stage-panel__overlay" aria-hidden="true"></div>
+                <div class="stage-panel__dim" aria-hidden="true"></div>
+              </div>
+
+              <div class="container stage-panel__inner">
+                <div class="stage-card">
+                  <div class="stage-card__meta">
+                    <span class="stage-card__badge">Stage 01</span>
+                    <span class="stage-card__sep" aria-hidden="true"></span>
+                    <span class="stage-card__kicker">Conservação &amp; Estrutura</span>
+                  </div>
+                  <h3 class="stage-card__title">Facilities &amp; Manutenção Predial</h3>
+                  <p class="stage-card__text">
+                    Executamos manutenção preventiva e corretiva, reparos estruturais leves, adequações de espaços comerciais e conservação contínua de imóveis e instalações. Nosso foco é manter ativos físicos operando com segurança, apresentação impecável e resposta rápida.
+                  </p>
+                  <ul class="stage-card__tags">
+                    <li>Preventiva &amp; Corretiva</li>
+                    <li>Adequação Comercial</li>
+                    <li>Resposta Rápida</li>
+                  </ul>
+                </div>
+                <span class="stage-panel__ghost" aria-hidden="true">01</span>
+              </div>
+            </div>
+
+            <!-- STAGE 2 -->
+            <div class="stage-panel stage-panel--2" data-stage="2">
+              <div class="stage-panel__bg">
+                <img src="images/Stage-2.jpg" alt="Stage 2 — Montagem Técnica e Instalações Especializadas" class="stage-panel__bg-img" loading="lazy" decoding="async">
+                <div class="stage-panel__overlay" aria-hidden="true"></div>
+                <div class="stage-panel__dim" aria-hidden="true"></div>
+              </div>
+
+              <div class="container stage-panel__inner">
+                <div class="stage-card">
+                  <div class="stage-card__meta">
+                    <span class="stage-card__badge">Stage 02</span>
+                    <span class="stage-card__sep" aria-hidden="true"></span>
+                    <span class="stage-card__kicker">Precisão &amp; White-Glove</span>
+                  </div>
+                  <h3 class="stage-card__title">Montagem Técnica &amp; Instalações Especializadas</h3>
+                  <p class="stage-card__text">
+                    Atuamos na entrega técnica, montagem, instalação e posicionamento de mobiliário, equipamentos, estruturas comerciais e itens de alto valor (white-glove service), seguindo protocolos rigorosos de manuseio, acabamento e verificação final junto ao cliente.
+                  </p>
+                  <ul class="stage-card__tags">
+                    <li>White-Glove Service</li>
+                    <li>Estruturas Comerciais</li>
+                    <li>Verificação Final</li>
+                  </ul>
+                </div>
+                <span class="stage-panel__ghost" aria-hidden="true">02</span>
+              </div>
+            </div>
+
+            <!-- STAGE 3 -->
+            <div class="stage-panel stage-panel--3" data-stage="3">
+              <div class="stage-panel__bg">
+                <img src="images/Stage-3.png" alt="Stage 3 — Logística Dedicada e Operações Interestaduais" class="stage-panel__bg-img" loading="lazy" decoding="async">
+                <div class="stage-panel__overlay" aria-hidden="true"></div>
+                <div class="stage-panel__dim" aria-hidden="true"></div>
+              </div>
+
+              <div class="container stage-panel__inner">
+                <div class="stage-card">
+                  <div class="stage-card__meta">
+                    <span class="stage-card__badge">Stage 03</span>
+                    <span class="stage-card__sep" aria-hidden="true"></span>
+                    <span class="stage-card__kicker">Mobilidade &amp; Escala</span>
+                  </div>
+                  <h3 class="stage-card__title">Logística Dedicada &amp; Operações Interestaduais</h3>
+                  <p class="stage-card__text">
+                    Realizamos transporte dedicado, rotas programadas, movimentação técnica de cargas e suporte operacional entre diferentes cidades e regiões, garantindo rastreabilidade, cumprimento de prazos e integridade total de ponta a ponta.
+                  </p>
+                  <ul class="stage-card__tags">
+                    <li>Frota Dedicada</li>
+                    <li>Rotas Programadas</li>
+                    <li>Rastreabilidade Total</li>
+                  </ul>
+                </div>
+                <span class="stage-panel__ghost" aria-hidden="true">03</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rodapé HUD com contador dinâmico e barra de progresso -->
+          <div class="stages-status" aria-hidden="true">
+            <div class="container stages-status__inner">
+              <div class="stages-status__counter">
+                <span class="stages-status__label">Stage</span>
+                <strong class="stages-status__current" id="stagesCurrentNum">01</strong>
+                <span class="stages-status__total">/ 03</span>
+              </div>
+              <div class="stages-status__bar">
+                <span class="stages-status__progress" id="stagesProgressBar"></span>
+              </div>
+              <span class="stages-status__hint">Role para avançar ↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capacidades Operacionais — Carrossel 3D com Scroll Effect, Blur In/Out e Expansão no Hover -->
+    <section id="capacidades" class="cap3d-section" aria-label="Capacidades Operacionais — Serviços e Escopo de Atuação">
+      <div class="cap3d-pin" id="cap3dPin">
+        <div class="cap3d-viewport">
+          <div class="container cap3d-header">
+            <div class="cap3d-header__left">
+              <div class="cap3d-eyebrow">
+                <span class="cap3d-eyebrow__diamond" aria-hidden="true"></span>
+                <span class="cap3d-eyebrow__text">Serviços &amp; Escopo de Atuação</span>
+              </div>
+              <h2 class="cap3d-title">Capacidades Operacionais.</h2>
+            </div>
+            <p class="cap3d-hint">
+              Role ou clique para navegar em 3D — ao se aproximar do centro, cada serviço entra em foco e expande os detalhes.
+            </p>
+          </div>
+
+          <!-- Palco 3D com Perspectiva -->
+          <div class="cap3d-stage" id="cap3dStage">
+            <!-- 01: Manutenção Geral & Handyman Corporativo -->
+            <article class="cap3d-card is-centered" data-cap-index="0" tabindex="0">
+              <span class="cap3d-card__corner cap3d-card__corner--tl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--tr" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--bl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--br" aria-hidden="true"></span>
+
+              <div class="cap3d-card__top">
+                <span class="cap3d-card__num">01</span>
+                <span class="cap3d-card__cat">Manutenção</span>
+              </div>
+
+              <div class="cap3d-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="10" width="44" height="44" stroke="currentColor" stroke-width="1.2" />
+                  <line x1="10" y1="32" x2="54" y2="32" stroke="currentColor" stroke-width="1.2" />
+                  <line x1="32" y1="10" x2="32" y2="54" stroke="currentColor" stroke-width="1.2" />
+                  <rect x="24" y="24" width="16" height="16" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+              </div>
+
+              <h3 class="cap3d-card__title">Manutenção Geral &amp; Handyman Corporativo</h3>
+
+              <div class="cap3d-card__cue" aria-hidden="true">
+                <span>Detalhes do serviço</span>
+                <span class="cap3d-card__plus">+</span>
+              </div>
+
+              <div class="cap3d-card__drawer">
+                <div class="cap3d-card__drawer-inner">
+                  <p class="cap3d-card__desc">
+                    Atendimento técnico para reparos, ajustes estruturais, acabamento e conservação de ambientes residenciais e comerciais.
+                  </p>
+                </div>
+              </div>
+              <span class="cap3d-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 02: White-Glove Delivery & Assembly -->
+            <article class="cap3d-card" data-cap-index="1" tabindex="0">
+              <span class="cap3d-card__corner cap3d-card__corner--tl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--tr" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--bl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--br" aria-hidden="true"></span>
+
+              <div class="cap3d-card__top">
+                <span class="cap3d-card__num">02</span>
+                <span class="cap3d-card__cat">Montagem</span>
+              </div>
+
+              <div class="cap3d-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" stroke="currentColor" stroke-width="1.2" />
+                  <polyline points="10,20 32,32 54,20" stroke="currentColor" stroke-width="1.2" />
+                  <line x1="32" y1="32" x2="32" y2="56" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+              </div>
+
+              <h3 class="cap3d-card__title">White-Glove Delivery &amp; Assembly</h3>
+
+              <div class="cap3d-card__cue" aria-hidden="true">
+                <span>Detalhes do serviço</span>
+                <span class="cap3d-card__plus">+</span>
+              </div>
+
+              <div class="cap3d-card__drawer">
+                <div class="cap3d-card__drawer-inner">
+                  <p class="cap3d-card__desc">
+                    Entrega especializada, desembalagem, montagem de precisão e instalação no ambiente final com remoção completa de resíduos.
+                  </p>
+                </div>
+              </div>
+              <span class="cap3d-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 03: Logística & Transporte Dedicado -->
+            <article class="cap3d-card" data-cap-index="2" tabindex="0">
+              <span class="cap3d-card__corner cap3d-card__corner--tl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--tr" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--bl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--br" aria-hidden="true"></span>
+
+              <div class="cap3d-card__top">
+                <span class="cap3d-card__num">03</span>
+                <span class="cap3d-card__cat">Logística</span>
+              </div>
+
+              <div class="cap3d-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.2" />
+                  <polygon points="32,14 44,32 32,50 20,32" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="32" cy="32" r="4" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+              </div>
+
+              <h3 class="cap3d-card__title">Logística &amp; Transporte Dedicado</h3>
+
+              <div class="cap3d-card__cue" aria-hidden="true">
+                <span>Detalhes do serviço</span>
+                <span class="cap3d-card__plus">+</span>
+              </div>
+
+              <div class="cap3d-card__drawer">
+                <div class="cap3d-card__drawer-inner">
+                  <p class="cap3d-card__desc">
+                    Operação com veículos utilitários e box trucks para rotas regionais e viagens interestaduais sob demanda.
+                  </p>
+                </div>
+              </div>
+              <span class="cap3d-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 04: Suporte a Venues, Eventos & Hospitalidade -->
+            <article class="cap3d-card" data-cap-index="3" tabindex="0">
+              <span class="cap3d-card__corner cap3d-card__corner--tl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--tr" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--bl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--br" aria-hidden="true"></span>
+
+              <div class="cap3d-card__top">
+                <span class="cap3d-card__num">04</span>
+                <span class="cap3d-card__cat">Eventos</span>
+              </div>
+
+              <div class="cap3d-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,8 56,52 8,52" stroke="currentColor" stroke-width="1.2" />
+                  <polygon points="32,22 46,46 18,46" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+              </div>
+
+              <h3 class="cap3d-card__title">Suporte a Venues, Eventos &amp; Hospitalidade</h3>
+
+              <div class="cap3d-card__cue" aria-hidden="true">
+                <span>Detalhes do serviço</span>
+                <span class="cap3d-card__plus">+</span>
+              </div>
+
+              <div class="cap3d-card__drawer">
+                <div class="cap3d-card__drawer-inner">
+                  <p class="cap3d-card__desc">
+                    Infraestrutura operacional, montagem de ambientes, movimentação de equipamentos e apoio técnico para espaços e eventos.
+                  </p>
+                </div>
+              </div>
+              <span class="cap3d-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 05: Preparação & Turnover de Imóveis -->
+            <article class="cap3d-card" data-cap-index="4" tabindex="0">
+              <span class="cap3d-card__corner cap3d-card__corner--tl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--tr" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--bl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--br" aria-hidden="true"></span>
+
+              <div class="cap3d-card__top">
+                <span class="cap3d-card__num">05</span>
+                <span class="cap3d-card__cat">Turnover</span>
+              </div>
+
+              <div class="cap3d-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="12" y="16" width="28" height="28" stroke="currentColor" stroke-width="1.2" />
+                  <rect x="24" y="24" width="28" height="28" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+              </div>
+
+              <h3 class="cap3d-card__title">Preparação &amp; Turnover de Imóveis</h3>
+
+              <div class="cap3d-card__cue" aria-hidden="true">
+                <span>Detalhes do serviço</span>
+                <span class="cap3d-card__plus">+</span>
+              </div>
+
+              <div class="cap3d-card__drawer">
+                <div class="cap3d-card__drawer-inner">
+                  <p class="cap3d-card__desc">
+                    Adequação rápida de unidades entre ocupações, pequenos reparos, pintura, revisão de instalações e prontidão operacional.
+                  </p>
+                </div>
+              </div>
+              <span class="cap3d-card__line" aria-hidden="true"></span>
+            </article>
+
+            <!-- 06: Atendimento a Contratos B2B -->
+            <article class="cap3d-card" data-cap-index="5" tabindex="0">
+              <span class="cap3d-card__corner cap3d-card__corner--tl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--tr" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--bl" aria-hidden="true"></span>
+              <span class="cap3d-card__corner cap3d-card__corner--br" aria-hidden="true"></span>
+
+              <div class="cap3d-card__top">
+                <span class="cap3d-card__num">06</span>
+                <span class="cap3d-card__cat">Contratos B2B</span>
+              </div>
+
+              <div class="cap3d-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="22" cy="32" r="14" stroke="currentColor" stroke-width="1.2" />
+                  <circle cx="42" cy="32" r="14" stroke="currentColor" stroke-width="1.2" />
+                  <line x1="32" y1="12" x2="32" y2="52" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+              </div>
+
+              <h3 class="cap3d-card__title">Atendimento a Contratos B2B</h3>
+
+              <div class="cap3d-card__cue" aria-hidden="true">
+                <span>Detalhes do serviço</span>
+                <span class="cap3d-card__plus">+</span>
+              </div>
+
+              <div class="cap3d-card__drawer">
+                <div class="cap3d-card__drawer-inner">
+                  <p class="cap3d-card__desc">
+                    Operação estruturada para atender redes varejistas, operadores logísticos, gestores de propriedades e empresas parceiras.
+                  </p>
+                </div>
+              </div>
+              <span class="cap3d-card__line" aria-hidden="true"></span>
+            </article>
+          </div>
+
+          <!-- Navegação e Progresso Inferior (01 / 06) -->
+          <div class="container cap3d-footer">
+            <div class="cap3d-counter">
+              <strong class="cap3d-counter__current" id="cap3dCurrent">01</strong>
+              <span class="cap3d-counter__total">/ 06</span>
+            </div>
+
+            <div class="cap3d-dots" role="tablist" aria-label="Selecionar serviço">
+              <button type="button" class="cap3d-dot is-active" data-cap-target="0" aria-label="Serviço 01"></button>
+              <button type="button" class="cap3d-dot" data-cap-target="1" aria-label="Serviço 02"></button>
+              <button type="button" class="cap3d-dot" data-cap-target="2" aria-label="Serviço 03"></button>
+              <button type="button" class="cap3d-dot" data-cap-target="3" aria-label="Serviço 04"></button>
+              <button type="button" class="cap3d-dot" data-cap-target="4" aria-label="Serviço 05"></button>
+              <button type="button" class="cap3d-dot" data-cap-target="5" aria-label="Serviço 06"></button>
+            </div>
+
+            <div class="cap3d-arrows">
+              <button type="button" class="cap3d-arrow" id="cap3dPrev" aria-label="Serviço anterior">←</button>
+              <button type="button" class="cap3d-arrow" id="cap3dNext" aria-label="Próximo serviço">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisória antes de Escritórios -->
+    <div class="container">
+      <div class="section-divider section-divider--compact" aria-hidden="true">
+        <span class="section-divider__line"></span>
+        <span class="section-divider__node"></span>
+        <span class="section-divider__line"></span>
+      </div>
+    </div>
+
+    <!-- Nossos Escritórios — Diretório Arquitetônico Interativo (3 Unidades) -->
+    <section id="escritorios" class="offices-section" aria-label="Nossos Escritórios">
+      <div class="container">
+        <header class="offices-header">
+          <div class="offices-eyebrow">
+            <span class="offices-eyebrow__diamond" aria-hidden="true"></span>
+            <span class="offices-eyebrow__text">Presença Operacional</span>
+          </div>
+          <h2 class="offices-title">Nossos Escritórios.</h2>
+        </header>
+
+        <div class="offices-layout" id="officesDirectory">
+          <!-- Lista Interativa das 3 Unidades -->
+          <div class="offices-list" role="tablist" aria-label="Selecionar unidade">
+            <button
+              type="button"
+              class="office-row is-active"
+              role="tab"
+              aria-selected="true"
+              data-office-index="0"
+              data-city="Plano"
+              data-role="Sede Operacional"
+              data-coords="33.0198° N · 96.6989° W"
+              data-address="5716 Henry Cook Blvd #11207|Plano, TX 75024|United States"
+              data-map="https://maps.google.com/?q=5716+Henry+Cook+Blvd+%2311207,+Plano,+TX+75024,+United+States"
+            >
+              <span class="office-row__num">01</span>
+              <div class="office-row__main">
+                <strong class="office-row__city">Plano</strong>
+                <span class="office-row__loc">TX · EUA</span>
+                <span class="office-row__mobile-addr">5716 Henry Cook Blvd #11207 · Plano, TX 75024 · United States</span>
+              </div>
+              <span class="office-row__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="office-row"
+              role="tab"
+              aria-selected="false"
+              data-office-index="1"
+              data-city="Ilhéus"
+              data-role="Base Operacional"
+              data-coords="14.7889° S · 39.0462° W"
+              data-address="Avenida Soares Lopes, nº 996|Ed. Empresarial Marina, Sala 02, Térreo|Cidade Nova · Ilhéus/BA · CEP 45.652-065"
+              data-map="https://maps.google.com/?q=Avenida+Soares+Lopes,+996,+Cidade+Nova,+Ilheus,+BA"
+            >
+              <span class="office-row__num">02</span>
+              <div class="office-row__main">
+                <strong class="office-row__city">Ilhéus</strong>
+                <span class="office-row__loc">BA · Brasil</span>
+                <span class="office-row__mobile-addr">Av. Soares Lopes, nº 996, Ed. Empresarial Marina, Sala 02, Térreo · Ilhéus/BA · CEP 45.652-065</span>
+              </div>
+              <span class="office-row__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="office-row"
+              role="tab"
+              aria-selected="false"
+              data-office-index="2"
+              data-city="São Paulo"
+              data-role="Escritório Corporativo"
+              data-coords="23.5665° S · 46.6894° W"
+              data-address="Rua dos Pinheiros, 498|Pinheiros · São Paulo/SP|CEP 05422-902"
+              data-map="https://maps.google.com/?q=Rua+dos+Pinheiros,+498,+Pinheiros,+Sao+Paulo,+SP"
+            >
+              <span class="office-row__num">03</span>
+              <div class="office-row__main">
+                <strong class="office-row__city">São Paulo</strong>
+                <span class="office-row__loc">SP · Brasil</span>
+                <span class="office-row__mobile-addr">Rua dos Pinheiros, 498 · Pinheiros, São Paulo/SP · CEP 05422-902</span>
+              </div>
+              <span class="office-row__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Painel Lateral de Endereço e Coordenadas -->
+          <aside class="offices-panel" aria-live="polite">
+            <span class="offices-panel__corner offices-panel__corner--tl" aria-hidden="true"></span>
+            <span class="offices-panel__corner offices-panel__corner--tr" aria-hidden="true"></span>
+            <span class="offices-panel__corner offices-panel__corner--bl" aria-hidden="true"></span>
+            <span class="offices-panel__corner offices-panel__corner--br" aria-hidden="true"></span>
+
+            <div class="offices-panel__top">
+              <span class="offices-panel__badge" id="officeDetailRole">Sede Operacional</span>
+              <span class="offices-panel__coords" id="officeDetailCoords">33.0198° N · 96.6989° W</span>
+            </div>
+
+            <div class="offices-panel__body">
+              <h3 class="offices-panel__city" id="officeDetailCity">Plano</h3>
+              <address class="offices-panel__address" id="officeDetailAddress">
+                5716 Henry Cook Blvd #11207<br>
+                Plano, TX 75024<br>
+                United States
+              </address>
+            </div>
+
+            <div class="offices-panel__actions">
+              <a
+                href="https://maps.google.com/?q=5716+Henry+Cook+Blvd+%2311207,+Plano,+TX+75024,+United+States"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="offices-panel__link"
+                id="officeDetailMap"
+              >Abrir no Mapa ↗</a>
+              <a href="contact.html" class="offices-panel__cta">Falar com esta unidade →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Arquitetônico -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="index.html" class="site-footer__logo-link" aria-label="PHP General Services — Início">
+            <img src="images/Php-logo.png" alt="PHP General Services" class="site-footer__logo">
+          </a>
+          <p class="site-footer__tagline">
+            Operação técnica, facilities, manutenção predial, montagem white-glove e logística dedicada nos Estados Unidos e no Brasil.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <h4 class="site-footer__heading">Navegação</h4>
+          <ul class="site-footer__links">
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#quem-somos">Quem Somos</a></li>
+            <li><a href="#real-estate">Real Estate &amp; Valor</a></li>
+            <li><a href="#stages-operacionais">Stages Operacionais</a></li>
+            <li><a href="#capacidades">Capacidades</a></li>
+            <li><a href="#escritorios">Escritórios</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h4 class="site-footer__heading">Escritórios</h4>
+          <ul class="site-footer__meta-list">
+            <li><strong>Plano, TX</strong><span>EUA · Sede Operacional</span></li>
+            <li><strong>Ilhéus, BA</strong><span>Brasil · Cidade Nova</span></li>
+            <li><strong>São Paulo, SP</strong><span>Brasil · Pinheiros</span></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h4 class="site-footer__heading">Contato</h4>
+          <ul class="site-footer__links site-footer__links--contact">
+            <li><a href="mailto:Comercial@vyvaoficial.com">Comercial@vyvaoficial.com</a></li>
+            <li><a href="https://api.whatsapp.com/send/?phone=5573998130646&amp;text=Ola%2C+vim+pelo+site+e+gostaria+de+tirar+algumas+d%C3%BAvidas.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">+55 (73) 99813-0646</a></li>
+          </ul>
+          <a href="contact.html" class="site-footer__cta">
+            <span>Iniciar Conversa</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 PHP General Services. Todos os direitos reservados.</span>
+        <span class="site-footer__tags">Facilities • Manutenção • Montagem Técnica • Logística</span>
+        <button type="button" class="site-footer__top-btn" id="backToTopBtn" aria-label="Voltar ao topo">Topo ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bibliotecas Base: jQuery, GSAP + ScrollTrigger, Lenis, Swiper -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Script Principal -->
+  <script src="js/main.js"></script>
+</body>
+</html>

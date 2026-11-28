@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato — PHP General Services</title>
+  <meta name="description" content="Entre em contato com a PHP General Services para facilities, manutenção predial, montagem técnica e logística nos Estados Unidos e no Brasil.">
+
+  <!-- Favicon -->
+  <link href="images/favicon.ico" rel="shortcut icon" type="image/x-icon">
+  <link href="images/webclip.png" rel="apple-touch-icon">
+
+  <!-- Tipografia -->
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <!-- Lenis CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Estilos Customizados -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-contact">
+
+  <!-- Fundo gradiente radial animado -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Backdrop do Menu Expandido -->
+  <div class="php-nav__backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <!-- Navegação Principal Flutuante e Expansível -->
+  <header class="php-nav" id="mainNavbar">
+    <div class="php-nav__shell">
+      <span class="php-nav__corner php-nav__corner--tl" aria-hidden="true"></span>
+      <span class="php-nav__corner php-nav__corner--tr" aria-hidden="true"></span>
+      <span class="php-nav__corner php-nav__corner--bl" aria-hidden="true"></span>
+      <span class="php-nav__corner php-nav__corner--br" aria-hidden="true"></span>
+
+      <div class="php-nav__bar">
+        <a href="index.html" class="php-nav__brand" aria-label="PHP General Services — Início">
+          <img src="images/Php-logo.png" alt="PHP General Services" class="php-nav__logo">
+        </a>
+
+        <div class="php-nav__actions">
+          <a href="index.html" class="php-nav__cta">← Voltar</a>
+          <button
+            type="button"
+            class="php-nav__toggle"
+            id="navToggle"
+            aria-expanded="false"
+            aria-controls="navDrawer"
+            aria-label="Abrir menu de navegação"
+          >
+            <span class="php-nav__toggle-label" id="navToggleLabel">Menu</span>
+            <span class="php-nav__toggle-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel Expansível em 2 Colunas -->
+      <nav class="php-nav__drawer" id="navDrawer" aria-label="Menu Principal" aria-hidden="true">
+        <div class="php-nav__drawer-grid">
+          <ul class="php-nav__list">
+            <li class="php-nav__item"><a href="index.html#hero" class="php-nav__link"><span class="php-nav__idx">01</span><span class="php-nav__text">Início</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="index.html#quem-somos" class="php-nav__link"><span class="php-nav__idx">02</span><span class="php-nav__text">Quem Somos</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="index.html#real-estate" class="php-nav__link"><span class="php-nav__idx">03</span><span class="php-nav__text">Real Estate &amp; Valor</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="index.html#stages-operacionais" class="php-nav__link"><span class="php-nav__idx">04</span><span class="php-nav__text">Stages Operacionais</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="index.html#capacidades" class="php-nav__link"><span class="php-nav__idx">05</span><span class="php-nav__text">Capacidades</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="index.html#escritorios" class="php-nav__link"><span class="php-nav__idx">06</span><span class="php-nav__text">Escritórios</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+            <li class="php-nav__item"><a href="contact.html" class="php-nav__link is-active"><span class="php-nav__idx">07</span><span class="php-nav__text">Contato</span><span class="php-nav__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+
+          <div class="php-nav__aside">
+            <div class="php-nav__aside-block">
+              <span class="php-nav__aside-label">Atendimento Direto</span>
+              <a href="mailto:Comercial@vyvaoficial.com" class="php-nav__aside-link">Comercial@vyvaoficial.com</a>
+              <a href="https://api.whatsapp.com/send/?phone=5573998130646&amp;text=Ola%2C+vim+pelo+site+e+gostaria+de+tirar+algumas+d%C3%BAvidas.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" class="php-nav__aside-link">+55 (73) 99813-0646 (WhatsApp ↗)</a>
+            </div>
+
+            <div class="php-nav__aside-block">
+              <span class="php-nav__aside-label">Unidades</span>
+              <div class="php-nav__units">
+                <div class="php-nav__unit-group">
+                  <span class="php-nav__unit-country">Estados Unidos</span>
+                  <span class="php-nav__aside-meta">Plano, TX</span>
+                </div>
+                <div class="php-nav__unit-group">
+                  <span class="php-nav__unit-country">Brasil</span>
+                  <span class="php-nav__aside-meta">São Paulo, SP · Ilhéus, BA</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://api.whatsapp.com/send/?phone=5573998130646&amp;text=Ola%2C+vim+pelo+site+e+gostaria+de+tirar+algumas+d%C3%BAvidas.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" class="php-nav__aside-btn">
+              <span>Chamar no WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- Cabeçalho da Página de Contato -->
+    <section class="contact-hero" aria-label="Contato PHP General Services">
+      <div class="container">
+        <div class="contact-hero__eyebrow">
+          <span class="contact-hero__diamond" aria-hidden="true"></span>
+          <span class="contact-hero__kicker">Atendimento &amp; Operação</span>
+        </div>
+        <h1 class="contact-hero__title">Fale com nossa equipe operacional.</h1>
+        <p class="contact-hero__desc">
+          Entre em contato para demandas corporativas, manutenção predial, montagem técnica, contratos recorrentes ou projetos especiais nos Estados Unidos e no Brasil.
+        </p>
+
+        <div class="section-divider section-divider--compact" aria-hidden="true">
+          <span class="section-divider__line"></span>
+          <span class="section-divider__node"></span>
+          <span class="section-divider__line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canais Diretos + Formulário Arquitetônico -->
+    <section class="contact-main" aria-label="Canais e Formulário de Contato">
+      <div class="container">
+        <div class="contact-layout">
+
+          <!-- Coluna Esquerda: Canais Diretos e Endereços -->
+          <div class="contact-channels">
+            <div class="contact-channel-card" data-idx="01">
+              <span class="contact-channel-card__label">E-mail Comercial</span>
+              <a href="mailto:Comercial@vyvaoficial.com" class="contact-channel-card__value">
+                Comercial@vyvaoficial.com <span>↗</span>
+              </a>
+            </div>
+
+            <div class="contact-channel-card" data-idx="02">
+              <span class="contact-channel-card__label">WhatsApp &amp; Telefone</span>
+              <a
+                href="https://api.whatsapp.com/send/?phone=5573998130646&amp;text=Ola%2C+vim+pelo+site+e+gostaria+de+tirar+algumas+d%C3%BAvidas.&amp;type=phone_number&amp;app_absent=0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-channel-card__value"
+              >
+                +55 (73) 99813-0646 <span>↗</span>
+              </a>
+            </div>
+
+            <div class="contact-channel-card" data-idx="03">
+              <span class="contact-channel-card__label">Sede Operacional — EUA</span>
+              <p class="contact-channel-card__addr">
+                <strong>Plano, Texas</strong><br>
+                5716 Henry Cook Blvd #11207<br>
+                Plano, TX 75024 · United States
+              </p>
+            </div>
+
+            <div class="contact-channel-card" data-idx="04">
+              <span class="contact-channel-card__label">Escritórios — Brasil</span>
+              <p class="contact-channel-card__addr">
+                <strong>São Paulo, SP</strong> — Rua dos Pinheiros, 498 · Pinheiros, CEP 05422-902<br><br>
+                <strong>Ilhéus, BA</strong> — Av. Soares Lopes, nº 996, Ed. Empresarial Marina, Sala 02, Térreo · Cidade Nova, CEP 45.652-065
+              </p>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Formulário de Contato -->
+          <div class="contact-form-wrap">
+            <span class="contact-form-wrap__corner contact-form-wrap__corner--tl" aria-hidden="true"></span>
+            <span class="contact-form-wrap__corner contact-form-wrap__corner--tr" aria-hidden="true"></span>
+            <span class="contact-form-wrap__corner contact-form-wrap__corner--bl" aria-hidden="true"></span>
+            <span class="contact-form-wrap__corner contact-form-wrap__corner--br" aria-hidden="true"></span>
+
+            <div class="contact-form-wrap__head">
+              <span class="contact-form-wrap__tag">Solicitação Direta</span>
+              <h2 class="contact-form-wrap__title">Envie sua mensagem</h2>
+            </div>
+
+            <form class="contact-form" id="phpContactForm" action="mailto:Comercial@vyvaoficial.com" method="post" enctype="text/plain">
+              <div class="contact-form__row">
+                <div class="contact-form__group">
+                  <label class="contact-form__label" for="contactName">Seu Nome</label>
+                  <input type="text" id="contactName" name="name" class="contact-form__input" placeholder="Ex: Lucas Silva" required>
+                </div>
+                <div class="contact-form__group">
+                  <label class="contact-form__label" for="contactEmail">Seu E-mail</label>
+                  <input type="email" id="contactEmail" name="email" class="contact-form__input" placeholder="seu@email.com" required>
+                </div>
+              </div>
+
+              <div class="contact-form__row">
+                <div class="contact-form__group">
+                  <label class="contact-form__label" for="contactPhone">Telefone / WhatsApp</label>
+                  <input type="tel" id="contactPhone" name="phone" class="contact-form__input" placeholder="+55 (73) 99813-0646">
+                </div>
+                <div class="contact-form__group">
+                  <label class="contact-form__label" for="contactService">Frente de Interesse</label>
+                  <select id="contactService" name="service" class="contact-form__input">
+                    <option value="facilities">Facilities &amp; Manutenção Predial</option>
+                    <option value="montagem">Montagem Técnica &amp; White-Glove</option>
+                    <option value="logistica">Logística &amp; Transporte Dedicado</option>
+                    <option value="turnover">Preparação &amp; Turnover de Imóveis</option>
+                    <option value="eventos">Suporte a Venues &amp; Eventos</option>
+                    <option value="b2b">Contratos B2B &amp; Parcerias</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="contact-form__group">
+                <label class="contact-form__label" for="contactMessage">Como podemos ajudar?</label>
+                <textarea id="contactMessage" name="message" class="contact-form__input contact-form__textarea" placeholder="Descreva sua demanda, imóvel, localidade ou prazo previsto..." required></textarea>
+              </div>
+
+              <div class="contact-form__actions">
+                <button type="submit" class="contact-form__submit">
+                  <span>Enviar Mensagem</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <a
+                  href="https://api.whatsapp.com/send/?phone=5573998130646&amp;text=Ola%2C+vim+pelo+site+e+gostaria+de+tirar+algumas+d%C3%BAvidas.&amp;type=phone_number&amp;app_absent=0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-form__wa"
+                >
+                  Preferir WhatsApp ↗
+                </a>
+              </div>
+
+              <p class="contact-form__status" id="contactFormStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Arquitetônico -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="index.html" class="site-footer__logo-link" aria-label="PHP General Services — Início">
+            <img src="images/Php-logo.png" alt="PHP General Services" class="site-footer__logo">
+          </a>
+          <p class="site-footer__tagline">
+            Operação técnica, facilities, manutenção predial, montagem white-glove e logística dedicada nos Estados Unidos e no Brasil.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <h4 class="site-footer__heading">Navegação</h4>
+          <ul class="site-footer__links">
+            <li><a href="index.html#hero">Início</a></li>
+            <li><a href="index.html#quem-somos">Quem Somos</a></li>
+            <li><a href="index.html#real-estate">Real Estate &amp; Valor</a></li>
+            <li><a href="index.html#stages-operacionais">Stages Operacionais</a></li>
+            <li><a href="index.html#capacidades">Capacidades</a></li>
+            <li><a href="index.html#escritorios">Escritórios</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h4 class="site-footer__heading">Escritórios</h4>
+          <ul class="site-footer__meta-list">
+            <li><strong>Plano, TX</strong><span>EUA · Sede Operacional</span></li>
+            <li><strong>Ilhéus, BA</strong><span>Brasil · Cidade Nova</span></li>
+            <li><strong>São Paulo, SP</strong><span>Brasil · Pinheiros</span></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <h4 class="site-footer__heading">Contato</h4>
+          <ul class="site-footer__links site-footer__links--contact">
+            <li><a href="mailto:Comercial@vyvaoficial.com">Comercial@vyvaoficial.com</a></li>
+            <li><a href="https://api.whatsapp.com/send/?phone=5573998130646&amp;text=Ola%2C+vim+pelo+site+e+gostaria+de+tirar+algumas+d%C3%BAvidas.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">+55 (73) 99813-0646</a></li>
+          </ul>
+          <a href="index.html" class="site-footer__cta">
+            <span>Voltar ao Início</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 PHP General Services. Todos os direitos reservados.</span>
+        <span class="site-footer__tags">Facilities • Manutenção • Montagem Técnica • Logística</span>
+        <button type="button" class="site-footer__top-btn" id="backToTopBtn" aria-label="Voltar ao topo">Topo ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bibliotecas Base -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Script Principal -->
+  <script src="js/main.js"></script>
+</body>
+</html>
