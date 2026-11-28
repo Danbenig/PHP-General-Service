@@ -114,15 +114,15 @@ $(document).ready(function () {
     }
   });
 
-  // 2. Inicialização do Lenis (Smooth Scroll)
+  // 2. Inicialização do Lenis (Smooth Scroll otimizado: nativo e leve no mobile)
   const lenis = new Lenis({
     duration: 1.2,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     orientation: 'vertical',
     gestureOrientation: 'vertical',
     smoothWheel: true,
+    syncTouch: false,
     wheelMultiplier: 1,
-    touchMultiplier: 2,
     infinite: false,
   });
 
@@ -171,15 +171,34 @@ $(document).ready(function () {
     gsap.from(cards, {
       scrollTrigger: {
         trigger: '.stats-frame',
-        start: 'top 82%',
+        start: 'top 86%',
         once: true,
       },
       opacity: 0,
-      y: 34,
-      duration: 0.85,
-      stagger: 0.12,
+      y: 28,
+      scale: 0.94,
+      duration: 0.8,
+      stagger: 0.1,
       ease: 'power3.out',
+      clearProps: 'opacity,transform',
     });
+
+    const crossNode = statsSection.querySelector('.stats-grid__cross-node');
+    if (crossNode) {
+      gsap.from(crossNode, {
+        scrollTrigger: {
+          trigger: '.stats-frame',
+          start: 'top 86%',
+          once: true,
+        },
+        scale: 0,
+        rotation: -45,
+        duration: 0.7,
+        delay: 0.25,
+        ease: 'back.out(1.7)',
+        clearProps: 'transform',
+      });
+    }
 
     counters.forEach((el) => {
       const target = Number.parseFloat(el.getAttribute('data-target') || '0');
@@ -242,10 +261,34 @@ $(document).ready(function () {
     });
   })();
 
-  // 2.4 Animação dos Cards Real Estate & Construção de Valor (.re-card)
+  // 2.4 Cards Real Estate & Construção de Valor (.re-card + Saiba mais expansível)
   (function initRealEstateCards() {
     const section = document.getElementById('real-estate');
-    if (!section || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    if (!section) return;
+
+    // Botão expansível "Saiba mais" sempre ativo (independente de prefers-reduced-motion)
+    section.querySelectorAll('.re-more').forEach((wrap) => {
+      const btn = wrap.querySelector('.re-more__btn');
+      const label = wrap.querySelector('.re-more__label');
+      const drawer = wrap.querySelector('.re-more__drawer');
+      if (!btn || !drawer) return;
+
+      btn.addEventListener('click', () => {
+        const nextOpen = !wrap.classList.contains('is-expanded');
+        wrap.classList.toggle('is-expanded', nextOpen);
+        btn.setAttribute('aria-expanded', String(nextOpen));
+        drawer.setAttribute('aria-hidden', String(!nextOpen));
+        if (label) {
+          label.textContent = nextOpen ? 'Ver menos' : 'Saiba mais';
+        }
+        // Recalibra os triggers de scroll abaixo após a expansão
+        if (typeof ScrollTrigger !== 'undefined') {
+          setTimeout(() => ScrollTrigger.refresh(), 440);
+        }
+      });
+    });
+
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
@@ -303,6 +346,17 @@ $(document).ready(function () {
     const currentNumEl = document.getElementById('stagesCurrentNum');
 
     if (panels.length < 3) return;
+
+    // Radial Spotlight Tracker apenas em dispositivos com mouse fino (mais leve no mobile)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $('.stage-card').on('mousemove', function (e) {
+        const rect = this.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        this.style.setProperty('--x', `${x}px`);
+        this.style.setProperty('--y', `${y}px`);
+      });
+    }
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReducedMotion && intro) {
@@ -513,6 +567,72 @@ $(document).ready(function () {
         clickHandlers.forEach(({ btn, onClick }) => btn.removeEventListener('click', onClick));
         gsap.set(panels, { clearProps: 'all' });
         gsap.set([p1Dim, p2Dim, p2Img, p3Img, p2Card, p3Card], { clearProps: 'all' });
+      };
+    });
+
+    // Mobile (<= 768px): arraste horizontal nativo com o dedo + setas e pontos clicáveis
+    mm.add('(max-width: 768px)', () => {
+      const deck = pinWrap.querySelector('.stages-deck');
+      const mobileCurrentEl = document.getElementById('stagesMobileCurrent');
+      const mobilePrev = document.getElementById('stagesMobilePrev');
+      const mobileNext = document.getElementById('stagesMobileNext');
+      const mobileDots = Array.from(pinWrap.querySelectorAll('.stages-mobile-dot'));
+      if (!deck) return;
+
+      let activeMobileIdx = 0;
+      let scrollRaf = null;
+
+      function syncMobileStageUI(idx) {
+        activeMobileIdx = Math.max(0, Math.min(panels.length - 1, idx));
+        if (mobileCurrentEl) mobileCurrentEl.textContent = `0${activeMobileIdx + 1}`;
+        mobileDots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeMobileIdx));
+        if (mobilePrev) mobilePrev.disabled = activeMobileIdx === 0;
+        if (mobileNext) mobileNext.disabled = activeMobileIdx === panels.length - 1;
+      }
+
+      function scrollDeckTo(idx) {
+        const clamped = Math.max(0, Math.min(panels.length - 1, idx));
+        deck.scrollTo({
+          left: clamped * deck.clientWidth,
+          behavior: 'smooth',
+        });
+        syncMobileStageUI(clamped);
+      }
+
+      const onDeckScroll = () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = null;
+          const width = deck.clientWidth || 1;
+          const idx = Math.round(deck.scrollLeft / width);
+          if (idx !== activeMobileIdx) {
+            syncMobileStageUI(idx);
+          }
+        });
+      };
+
+      const onPrevClick = () => scrollDeckTo(activeMobileIdx - 1);
+      const onNextClick = () => scrollDeckTo(activeMobileIdx + 1);
+      const dotHandlers = [];
+
+      deck.addEventListener('scroll', onDeckScroll, { passive: true });
+      if (mobilePrev) mobilePrev.addEventListener('click', onPrevClick);
+      if (mobileNext) mobileNext.addEventListener('click', onNextClick);
+
+      mobileDots.forEach((dot, i) => {
+        const onDotClick = () => scrollDeckTo(i);
+        dot.addEventListener('click', onDotClick);
+        dotHandlers.push({ dot, onDotClick });
+      });
+
+      syncMobileStageUI(0);
+
+      return () => {
+        deck.removeEventListener('scroll', onDeckScroll);
+        if (mobilePrev) mobilePrev.removeEventListener('click', onPrevClick);
+        if (mobileNext) mobileNext.removeEventListener('click', onNextClick);
+        dotHandlers.forEach(({ dot, onDotClick }) => dot.removeEventListener('click', onDotClick));
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
       };
     });
   })();
@@ -908,11 +1028,12 @@ $(document).ready(function () {
     updateNavbarOnScroll(lastScrollY);
   })();
 
-  // 2.8 Diretório Interativo de Escritórios (#escritorios)
+  // 2.8 Diretório Interativo de Escritórios (#escritorios) — Desktop Split & Mobile Accordion
   (function initOfficesDirectory() {
     const dir = document.getElementById('officesDirectory');
     if (!dir) return;
 
+    const items = Array.from(dir.querySelectorAll('.office-item'));
     const rows = Array.from(dir.querySelectorAll('.office-row'));
     const roleEl = document.getElementById('officeDetailRole');
     const coordsEl = document.getElementById('officeDetailCoords');
@@ -920,12 +1041,43 @@ $(document).ready(function () {
     const addrEl = document.getElementById('officeDetailAddress');
     const mapEl = document.getElementById('officeDetailMap');
     const panelBody = dir.querySelector('.offices-panel__body');
+    const isMobileAccordion = () => window.innerWidth <= 900;
 
-    function activateOffice(row) {
+    function activateOffice(row, { toggleOnMobile = false } = {}) {
+      const parentItem = row.closest('.office-item');
+
+      if (isMobileAccordion() && toggleOnMobile && parentItem) {
+        const willExpand = !parentItem.classList.contains('is-expanded');
+
+        items.forEach((item) => {
+          const isTarget = item === parentItem && willExpand;
+          item.classList.toggle('is-expanded', isTarget);
+          const itemRow = item.querySelector('.office-row');
+          const acc = item.querySelector('.office-accordion');
+          if (itemRow) {
+            itemRow.classList.toggle('is-active', isTarget);
+            itemRow.setAttribute('aria-selected', String(isTarget));
+            itemRow.setAttribute('aria-expanded', String(isTarget));
+          }
+          if (acc) {
+            acc.setAttribute('aria-hidden', String(!isTarget));
+          }
+        });
+        return;
+      }
+
       rows.forEach((r) => {
         const active = r === row;
         r.classList.toggle('is-active', active);
         r.setAttribute('aria-selected', String(active));
+        r.setAttribute('aria-expanded', String(active));
+      });
+
+      items.forEach((item) => {
+        const active = item === parentItem;
+        item.classList.toggle('is-expanded', active);
+        const acc = item.querySelector('.office-accordion');
+        if (acc) acc.setAttribute('aria-hidden', String(!active));
       });
 
       if (roleEl) roleEl.textContent = row.dataset.role || '';
@@ -949,9 +1101,9 @@ $(document).ready(function () {
     }
 
     rows.forEach((row) => {
-      row.addEventListener('click', () => activateOffice(row));
+      row.addEventListener('click', () => activateOffice(row, { toggleOnMobile: true }));
       row.addEventListener('mouseenter', () => {
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        if (!isMobileAccordion() && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
           activateOffice(row);
         }
       });
@@ -1095,10 +1247,20 @@ $(document).ready(function () {
     const smoothMouse = { x: -2000, y: -2000 };
     let hasMouseInteracted = false;
 
-    function resize() {
+    let lastWidth = 0;
+
+    function resize(force = false) {
       const mobile = isMobileMode();
+      const nextW = window.innerWidth;
+
+      // No mobile, ignora resize vertical da barra de endereço durante o scroll
+      if (!force && mobile && Math.abs(nextW - lastWidth) < 2) {
+        return;
+      }
+      lastWidth = nextW;
+
       const dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
+      width = nextW;
       height = window.innerHeight;
 
       canvas.width = width * dpr;
@@ -1110,6 +1272,9 @@ $(document).ready(function () {
           cancelAnimationFrame(animId);
           animId = null;
         }
+        hasMouseInteracted = false;
+        targetMouse.x = -2000;
+        targetMouse.y = -2000;
         drawStaticBlobs();
       } else {
         if (!animId) {
@@ -1214,8 +1379,8 @@ $(document).ready(function () {
       animId = requestAnimationFrame(animate);
     }
 
-    window.addEventListener('resize', resize);
-    resize();
+    window.addEventListener('resize', () => resize(false), { passive: true });
+    resize(true);
   })();
 
   console.log('Ambiente preparado: Lenis, GSAP, Swiper e jQuery ativos.');
